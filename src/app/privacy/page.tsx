@@ -1,17 +1,46 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { KasaMark } from '@/lib/icons';
+import { buildBreadcrumbJsonLd, OG_IMAGE_ALT, OG_IMAGE_PATH, SITE_URL } from '@/lib/seo';
+
+const PRIVACY_DESC =
+  'Politique de confidentialité de Kasa : hachage scrypt, cookie HttpOnly, stockage privé Vercel Blob, absence de suivi tiers et suppression définitive du compte.';
 
 export const metadata: Metadata = {
-  title: 'Confidentialité',
-  description: 'Politique de confidentialité de Kasa : authentification, stockage privé des données et suppression de compte.'
+  title: 'Politique de confidentialité',
+  description: PRIVACY_DESC,
+  alternates: {
+    canonical: '/privacy'
+  },
+  openGraph: {
+    type: 'website',
+    url: `${SITE_URL}/privacy`,
+    title: 'Politique de confidentialité | Kasa',
+    description: PRIVACY_DESC,
+    images: [{ url: OG_IMAGE_PATH, width: 1200, height: 630, alt: OG_IMAGE_ALT, type: 'image/png' }]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Politique de confidentialité | Kasa',
+    description: PRIVACY_DESC,
+    images: [{ url: OG_IMAGE_PATH, alt: OG_IMAGE_ALT }]
+  }
 };
 
 export default function PrivacyPage() {
   const year = new Date().getFullYear();
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: 'Accueil', path: '/' },
+    { name: 'Confidentialité', path: '/privacy' }
+  ]);
 
   return (
     <div className="auth-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+
       <header className="auth-header">
         <div className="auth-header-inner">
           <Link href="/" className="brand-link">
@@ -58,7 +87,7 @@ export default function PrivacyPage() {
 
         <hr style={{ border: 0, borderTop: '1px solid var(--border)', margin: '36px 0' }} />
 
-        <h1>Privacy Policy (English)</h1>
+        <h2 style={{ fontSize: 22, marginTop: 0 }}>Privacy Policy (English)</h2>
         <p className="small muted">Last updated: December 2026</p>
 
         <p>
@@ -73,6 +102,7 @@ export default function PrivacyPage() {
         <div className="site-footer-inner">
           <span>© {year} Kasa</span>
           <nav className="footer-links" aria-label="Links">
+            <Link href="/faq">FAQ</Link>
             <Link href="/privacy">Confidentialité</Link>
             <Link href="/terms">Conditions</Link>
           </nav>

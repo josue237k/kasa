@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { getDict } from '@/lib/i18n';
 import { KasaMark, UiIcon } from '@/lib/icons';
+import { DEFAULT_TITLE, DEFAULT_TITLE_EN } from '@/lib/seo';
 import type { Lang } from '@/lib/types';
 
 type AuthMode = 'signup' | 'signin';
@@ -31,8 +32,8 @@ export default function AuthScreen() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = `${mode === 'signup' ? d.tabSignUp : d.tabSignIn} | Kasa`;
-  }, [lang, mode, d.tabSignUp, d.tabSignIn]);
+    document.title = lang === 'en' ? DEFAULT_TITLE_EN : DEFAULT_TITLE;
+  }, [lang]);
 
   const toggleLang = () => {
     const next: Lang = lang === 'fr' ? 'en' : 'fr';
@@ -257,6 +258,7 @@ export default function AuthScreen() {
         <div className="site-footer-inner">
           <span>© {year} Kasa</span>
           <nav className="footer-links" aria-label="Links">
+            <Link href="/faq">{d.footerFaq}</Link>
             <Link href="/privacy">{d.footerPrivacy}</Link>
             <Link href="/terms">{d.footerTerms}</Link>
           </nav>

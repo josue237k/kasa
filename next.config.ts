@@ -9,11 +9,18 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  compress: true,
   async headers() {
     return [
       {
         source: '/(.*)',
         headers: securityHeaders
+      },
+      {
+        source: '/api/:path*',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' }
+        ]
       }
     ];
   }

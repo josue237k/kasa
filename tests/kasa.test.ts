@@ -46,6 +46,9 @@ import {
 import { POST as registerPOST } from '../src/app/api/auth/register/route';
 import { POST as loginPOST } from '../src/app/api/auth/login/route';
 import { POST as logoutPOST } from '../src/app/api/auth/logout/route';
+import robots from '../src/app/robots';
+import sitemap from '../src/app/sitemap';
+import { buildFaqJsonLd, buildHomeJsonLd, DEFAULT_DESCRIPTION, DEFAULT_TITLE, FAQ_ITEMS, SITE_URL } from '../src/lib/seo';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -378,3 +381,57 @@ describe('i18n parity and anti-AI-slop audit', () => {
     }
   });
 });
+
+describe('SEO metadata, crawlability, and structured data', () => {
+  it('provides valid robots.txt and sitemap.xml definitions', () => {
+    const r = robots();
+    assert.equal(r.sitemap, `${SITE_URL}/sitemap.xml`);
+    const rules = Array.isArray(r.rules) ? r.rules : [r.rules];
+    assert.ok(rules.some((rule) => Array.isArray(rule.disallow) && rule.disallow.includes('/api/')));
+
+    const sm = sitemap();
+    const urls = sm.map((entry) => entry.url);
+    assert.deepEqual(urls, [
+      `${SITE_URL}/`,
+      `${SITE_URL}/faq`,
+      `${SITE_URL}/privacy`,
+      `${SITE_URL}/terms`
+    ]);
+  });
+
+  it('produces honest schema.org JSON-LD without fake reviews or ratings', () => {
+    assert.ok(DEFAULT_TITLE.length >= 30 && DEFAULT_TITLE.length <= 65);
+    assert.ok(DEFAULT_DESCRIPTION.length >= 110 && DEFAULT_DESCRIPTION.length <= 165);
+
+    const homeLd = JSON.stringify(buildHomeJsonLd());
+    assert.ok(homeLd.includes('WebApplication'));
+    assert.ok(homeLd.includes('FinanceApplication'));
+    assert.ok(homeLd.includes('"priceCurrency":"XAF"'));
+    assert.equal(/aggregateRating|reviewCount|ratingValue/i.test(homeLd), false);
+
+    const faqLd = JSON.stringify(buildFaqJsonLd());
+    assert.ok(faqLd.includes('FAQPage'));
+    assert.ok(faqLd.includes('BreadcrumbList'));
+    assert.ok(FAQ_ITEMS.length >= 5);
+  });
+
+  it('has a compressed Open Graph image and exactly one H1 on static SEO pages', () => {
+    const ogPath = path.join(ROOT, 'public', 'og-image.png');
+    assert.ok(fs.existsSync(ogPath), 'public/og-image.png must exist');
+    const stat = fs.statSync(ogPath);
+    assert.ok(stat.size > 5_000 && stat.size < 120_000, `Unexpected OG image size: ${stat.size}`);
+
+    const staticPages = [
+      'src/app/faq/page.tsx',
+      'src/app/privacy/page.tsx',
+      'src/app/terms/page.tsx',
+      'src/app/not-found.tsx'
+    ];
+    for (const rel of staticPages) {
+      const content = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+      const h1Matches = content.match(/<h1[\s>]/g) || [];
+      assert.equal(h1Matches.length, 1, `Expected exactly 1 <h1> in ${rel}, found ${h1Matches.length}`);
+    }
+  });
+});
+

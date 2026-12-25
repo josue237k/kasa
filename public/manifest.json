@@ -1,10 +1,13 @@
 {
-  "name": "Kasa · Finances personnelles (FCFA)",
+  "id": "/",
+  "name": "Kasa - Suivi de budget et dépenses en FCFA (XAF)",
   "short_name": "Kasa",
-  "description": "Suivi simple et privé de vos comptes, dépenses et budgets en FCFA (XAF).",
+  "description": "Gérez vos finances personnelles en FCFA (XAF) : Espèces, Banque, MTN MoMo et Orange Money.",
+  "lang": "fr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "categories": ["finance", "productivity"],
   "background_color": "#FAFAFA",
   "theme_color": "#1A4D8F",
   "icons": [

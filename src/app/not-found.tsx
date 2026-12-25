@@ -1,5 +1,15 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { KasaMark } from '@/lib/icons';
+
+export const metadata: Metadata = {
+  title: 'Page introuvable (404)',
+  description: 'La page demandée est introuvable sur Kasa.',
+  robots: {
+    index: false,
+    follow: false
+  }
+};
 
 export default function NotFound() {
   const year = new Date().getFullYear();
@@ -33,6 +43,7 @@ export default function NotFound() {
         <div className="site-footer-inner">
           <span>© {year} Kasa</span>
           <nav className="footer-links" aria-label="Links">
+            <Link href="/faq">FAQ</Link>
             <Link href="/privacy">Confidentialité</Link>
             <Link href="/terms">Conditions</Link>
           </nav>

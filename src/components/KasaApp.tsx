@@ -1664,6 +1664,7 @@ export default function KasaApp({
         <div className="site-footer-inner">
           <span>© {year} Kasa</span>
           <nav className="footer-links" aria-label="Links">
+            <Link href="/faq">{d.footerFaq}</Link>
             <Link href="/privacy">{d.footerPrivacy}</Link>
             <Link href="/terms">{d.footerTerms}</Link>
           </nav>
