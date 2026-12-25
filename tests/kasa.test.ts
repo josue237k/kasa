@@ -356,6 +356,14 @@ describe('i18n parity and anti-AI-slop audit', () => {
         assert.equal(content.includes(bad), false, `Forbidden string "${bad}" found in ${rel}`);
       }
 
+      if (rel === 'src/components/Dialogs.tsx') {
+        assert.equal(
+          content.includes("minHeight: 0, flex: 1"),
+          false,
+          'WebKit dialog collapse pattern detected in Dialogs.tsx'
+        );
+      }
+
       if (rel.endsWith('.tsx')) {
         assert.equal(/role="dialog"/.test(content), false, `Redundant role="dialog" in ${rel}`);
         assert.equal(/aria-modal/.test(content), false, `Redundant aria-modal in ${rel}`);

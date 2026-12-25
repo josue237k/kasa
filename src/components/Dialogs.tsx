@@ -260,7 +260,7 @@ export function TransactionDialog({
       title={editingTx ? d.editOpTitle : d.addOpTitle}
       closeLabel={d.close}
     >
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', minHeight: 0, flex: 1 }}>
+      <form onSubmit={handleSubmit} className="dialog-form">
         <div className="dialog-body">
           {canSwitchType && (
             <div className="seg seg-block" role="tablist" aria-label={d.typeLabel}>
@@ -539,7 +539,7 @@ export function StartingBalancesDialog({
 
   return (
     <Modal open={open} onClose={onClose} title={d.startBalancesTitle} closeLabel={d.close}>
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', minHeight: 0, flex: 1 }}>
+      <form onSubmit={handleSubmit} className="dialog-form">
         <div className="dialog-body">
           <p className="muted small" style={{ margin: 0 }}>{d.startBalancesDesc}</p>
           {activeWallets.map((w) => (
@@ -655,7 +655,7 @@ export function WalletDialog({
 
   return (
     <Modal open={open} onClose={onClose} title={editing ? `${d.edit}: ${editing.name}` : d.addAccount} closeLabel={d.close}>
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', minHeight: 0, flex: 1 }}>
+      <form onSubmit={handleSubmit} className="dialog-form">
         <div className="dialog-body">
           <div className="field">
             <label htmlFor="w-name">{d.accountName}</label>
@@ -780,7 +780,7 @@ export function BudgetDialog({
 
   return (
     <Modal open={open} onClose={onClose} title={mode === 'overall' ? d.overallBudget : (editing ? d.editBudget : d.addBudget)} closeLabel={d.close}>
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', minHeight: 0, flex: 1 }}>
+      <form onSubmit={handleSubmit} className="dialog-form">
         <div className="dialog-body">
           {mode === 'category' && (
             <div className="field">
@@ -1070,7 +1070,7 @@ export function RecurringDialog({
 
   return (
     <Modal open={open} onClose={onClose} title={editing ? d.edit : d.addBill} closeLabel={d.close}>
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', minHeight: 0, flex: 1 }}>
+      <form onSubmit={handleSubmit} className="dialog-form">
         <div className="dialog-body">
           <div className="field">
             <label htmlFor="rec-title">{d.titleLabel}</label>
@@ -1179,7 +1179,7 @@ export function PayRecurringDialog({
 
   return (
     <Modal open={open} onClose={onClose} title={`${d.markPaid}: ${bill.title}`} closeLabel={d.close}>
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', minHeight: 0, flex: 1 }}>
+      <form onSubmit={handleSubmit} className="dialog-form">
         <div className="dialog-body">
           <div className="form-grid-2">
             <div className="field">
@@ -1290,7 +1290,7 @@ export function GoalDialog({
 
   return (
     <Modal open={open} onClose={onClose} title={editing ? d.edit : d.addGoal} closeLabel={d.close}>
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', minHeight: 0, flex: 1 }}>
+      <form onSubmit={handleSubmit} className="dialog-form">
         <div className="dialog-body">
           <div className="field">
             <label htmlFor="goal-name">{d.titleLabel}</label>
@@ -1387,7 +1387,7 @@ export function ContributeDialog({
 
   return (
     <Modal open={open} onClose={onClose} title={`${d.contribute}: ${goal.name}`} closeLabel={d.close}>
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', minHeight: 0, flex: 1 }}>
+      <form onSubmit={handleSubmit} className="dialog-form">
         <div className="dialog-body">
           <div className="field">
             <label htmlFor="cg-amt">{d.amountLabel}</label>
@@ -1511,7 +1511,7 @@ export function DebtDialog({
 
   return (
     <Modal open={open} onClose={onClose} title={editing ? d.edit : d.addDebt} closeLabel={d.close}>
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', minHeight: 0, flex: 1 }}>
+      <form onSubmit={handleSubmit} className="dialog-form">
         <div className="dialog-body">
           <div className="seg seg-block" role="tablist">
             <button type="button" role="tab" aria-selected={kind === 'lent'} className="seg-btn" onClick={() => setKind('lent')}>
@@ -1623,7 +1623,7 @@ export function RepayDialog({
 
   return (
     <Modal open={open} onClose={onClose} title={`${d.recordRepayment}: ${debt.person}`} closeLabel={d.close}>
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', minHeight: 0, flex: 1 }}>
+      <form onSubmit={handleSubmit} className="dialog-form">
         <div className="dialog-body">
           <div className="small muted">
             {d.remaining}: <strong className="tabular">{formatXAF(st.remaining)}</strong>
