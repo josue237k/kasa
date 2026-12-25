@@ -2,6 +2,9 @@
 
 Bilingual (**English / Français**) personal finance tracker built for **XAF / FCFA** with instant local-first storage, 2-second Quick-Log entry, and optional **Firebase Auth (Email/Password) + Cloud Firestore** cross-device sync.
 
+- **Live Production App (Vercel)**: https://kasa-fcfa.vercel.app
+- **Source & CI (GitHub)**: https://github.com/josue237k/kasa
+
 ## Highlights
 - **2-Second Quick-Log Bar & 1-Tap FCFA Chips**: Log daily expenses or income right from Overview (`+500`, `+1k`, `+2k`, `+5k`, `+10k`), or press `N` anywhere to open the transaction form (`Enter` saves).
 - **1-Step Starting Balances Setup**: Switch from sample data to your real **Cash**, **Bank Account**, **MTN MoMo**, and **Orange Money** balances in one screen.
