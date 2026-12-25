@@ -1,0 +1,13 @@
+{
+  "name": "kasa",
+  "version": "1.0.0",
+  "description": "Bilingual (EN/FR) personal money and expense tracker for FCFA (XAF) with local-first storage and optional Firebase sync.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/kasa.test.js",
+    "serve": "python3 -m http.server 8765 --directory public"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
