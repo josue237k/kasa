@@ -1,7 +1,10 @@
-.vercel
-.firebaserc
+.next/
 node_modules/
-.DS_Store
-*.log
+.vercel
 .env
 .env.*
+.kasa-dev-data/
+*.tsbuildinfo
+*.log
+.DS_Store
+next-env.d.ts

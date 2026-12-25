@@ -1,64 +1,45 @@
-# Kasa · Personal Money Tracker & Expenses (XAF / FCFA)
+# Kasa
 
-Bilingual (**English / Français**) personal finance tracker built for **XAF / FCFA** with instant local-first storage, 2-second Quick-Log entry, and optional **Firebase Auth (Email/Password) + Cloud Firestore** cross-device sync.
+Application personnelle de suivi de budget et de dépenses en FCFA (XAF), reconstruite avec Next.js 16 (App Router, TypeScript), React 19 et Vercel Blob en accès privé.
 
-- **Live Production App (Vercel)**: https://kasa-fcfa.vercel.app
-- **Source & CI (GitHub)**: https://github.com/josue237k/kasa
+Aucun compte n’est pré-rempli avec des données fictives. Chaque utilisateur crée son compte, s’identifie et démarre avec un espace vierge à `0 FCFA`, synchronisé entre ses appareils.
 
-## Highlights
-- **2-Second Quick-Log Bar & 1-Tap FCFA Chips**: Log daily expenses or income right from Overview (`+500`, `+1k`, `+2k`, `+5k`, `+10k`), or press `N` anywhere to open the transaction form (`Enter` saves).
-- **1-Step Starting Balances Setup**: Switch from sample data to your real **Cash**, **Bank Account**, **MTN MoMo**, and **Orange Money** balances in one screen.
-- **Transfers & Mobile Money Fees**: Optional fee field on expenses, recurring bills, debt repayments, and wallet-to-wallet transfers.
-- **Monthly Budgets & Alerts**: Safe-daily-spend pace indicator, category progress bars, and real-time 80% / 100% alerts.
-- **Interactive SVG Charts & Insights**: 6-month income vs expense bars, net cash flow trend, category donut, fees breakdown, and month-over-month comparisons.
-- **Recurring Bills, Savings Goals & Loans/Debts**: One-click **Mark as Paid**, goal progress rings, partial debt repayments, and clickable `tel:` / `mailto:` contact links.
-- **Receipts, Exports & Installable PWA**: On-device receipt image compression (`<= 320 KB`), UTF-8 CSV export, JSON backup/import, printable reports, light/dark themes, and installable web app manifest.
+## Fonctionnalités
 
-## Project Structure
-```text
-kasa/
-├── public/
-│   ├── index.html           # Self-contained Kasa web app (zero build step)
-│   ├── 404.html             # Standalone bilingual 404 page
-│   ├── manifest.json        # Installable PWA web app manifest
-│   ├── icon-192.png         # PWA app icon (192x192)
-│   └── icon-512.png         # PWA app icon (512x512)
-├── tests/
-│   └── kasa.test.js         # Automated node:test suite (accounting, security, i18n, UI, rules)
-├── .github/workflows/
-│   └── ci.yml               # GitHub Actions CI test runner & GitHub Pages deployment
-├── vercel.json              # Vercel static hosting & security headers config
-├── firebase.json            # Firebase Hosting, Auth & Firestore config
-├── firestore.rules          # Strict per-user Firestore Security Rules
-├── firestore.indexes.json   # Firestore index definitions
-├── .firebaserc.example      # Copy to .firebaserc with your Firebase project ID
-└── package.json             # Zero-dependency test & local server scripts
+- **Authentification réelle** : création de compte (nom, e-mail, mot de passe) et connexion avec hachage `scrypt` et cookie de session signé `HttpOnly`.
+- **Accueil épuré** : solde total net, revenus, dépenses, flux net du mois, liste des comptes (Espèces, Banque, MTN MoMo, Orange Money) et 5 dernières opérations.
+- **Configuration rapide** : définition des soldes de départ actuels et du budget mensuel global en une seule étape.
+- **Opérations** : dépenses, revenus, transferts avec frais optionnels, notes, justificatifs photo (compressés côté client et stockés dans Vercel Blob privé), filtres, recherche et export CSV protégé contre l’injection de formules.
+- **Planification** : budgets mensuels (global et par catégorie avec copie du mois précédent), factures récurrentes, objectifs d’épargne et suivi des prêts/dettes avec liens cliquables (`tel:` / `mailto:`).
+- **Analyses** : graphique revenus/dépenses sur 6 mois, répartition par catégorie, flux par compte et version imprimable.
+- **Paramètres** : modification du nom affiché, langue (`Français` / `English`), thème (`Système` / `Clair` / `Sombre`), gestion des comptes et catégories, export/import JSON, réinitialisation à `0 FCFA` et suppression définitive du compte.
+
+## Architecture
+
+- `src/app/` : App Router Next.js (`page.tsx`, `layout.tsx`, `privacy/page.tsx`, `terms/page.tsx`, `not-found.tsx`, `api/**`).
+- `src/components/` : interface client (`AuthScreen`, `KasaApp`, `SettingsView`, `Dialogs`, `Charts`, `Modal`).
+- `src/lib/` : logique comptable, validation, dictionnaires FR/EN, icônes SVG inline, sessions signées et adaptateur de stockage privé (`store.ts`).
+- `tests/kasa.test.ts` : tests unitaires, tests du cycle de vie authentification/stockage, parité i18n et vérifications statiques anti-slop.
+
+## Développement local
+
+```bash
+npm install
+npm run dev
 ```
 
-## Local Development & Automated Tests
+Sans `BLOB_READ_WRITE_TOKEN`, un stockage en mémoire est utilisé automatiquement en local uniquement. En production sur Vercel, `BLOB_READ_WRITE_TOKEN` et `SESSION_SECRET` sont obligatoires.
 
-Run the full automated test suite (requires Node.js 18+):
+## Vérifications
+
 ```bash
+npm run typecheck
 npm test
+npm run build
 ```
 
-Serve locally on port `8765`:
-```bash
-npm run serve
-```
+## Déploiement
 
-## Hosting & Optional Cloud Sync
+Le dépôt est connecté à Vercel (projet `kasa`, région `cdg1`, Node.js 22) avec un store Vercel Blob privé et la variable sensible `SESSION_SECRET`. Chaque push sur `main` déclenche le workflow GitHub Actions et un déploiement Vercel.
 
-### Vercel (Primary Web Hosting)
-Connected directly to GitHub with `outputDirectory: "public"` and security headers in `vercel.json`. Every push to `main` deploys automatically to production, and pull requests receive preview URLs.
-
-### GitHub Pages (Static Mirror)
-`.github/workflows/ci.yml` runs `npm test` on every push and deploys `./public` to GitHub Pages after tests pass.
-
-### Optional Firebase Cloud Sync (Free Spark Plan Compatible)
-1. Create a project at [Firebase Console](https://console.firebase.google.com/), enable **Authentication -> Email/Password**, and create a **Cloud Firestore** database.
-2. Copy `.firebaserc.example` to `.firebaserc` with your project ID and deploy rules:
-   ```bash
-   npx -y firebase-tools@latest deploy --only firestore:rules --non-interactive
-   ```
-3. In Kasa -> **Settings -> Cloud Sync · Firebase Auth & Firestore**, paste your Firebase Web `firebaseConfig` object, click **Save & Connect Firebase**, sign in, and click **Upload local data to cloud**.
+Lien en ligne : https://kasa-fcfa.vercel.app
